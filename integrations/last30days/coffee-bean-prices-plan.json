@@ -1,0 +1,17 @@
+{
+  "intent": "breaking_news",
+  "freshness_mode": "strict_recent",
+  "cluster_mode": "none",
+  "subqueries": [
+    {
+      "label": "primary",
+      "search_query": "coffee prices",
+      "ranking_query": "What is happening with coffee bean prices in the last 30 days?",
+      "sources": [
+        "youtube",
+        "perplexity"
+      ],
+      "weight": 1.0
+    }
+  ]
+}

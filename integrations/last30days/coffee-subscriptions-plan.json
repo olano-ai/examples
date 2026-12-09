@@ -1,0 +1,18 @@
+{
+  "intent": "product",
+  "freshness_mode": "balanced_recent",
+  "cluster_mode": "none",
+  "subqueries": [
+    {
+      "label": "primary",
+      "search_query": "specialty coffee subscription",
+      "ranking_query": "What are customers saying about specialty coffee subscriptions in the last 30 days?",
+      "sources": [
+        "youtube",
+        "github",
+        "perplexity"
+      ],
+      "weight": 1.0
+    }
+  ]
+}

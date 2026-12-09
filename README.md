@@ -29,6 +29,7 @@ the exact steps, and the output to expect.
 | Example | Kind | What it shows | By |
 |---|---|---|---|
 | [integrations/diagram-design](integrations/diagram-design) | Integration | An agent draws a diagram with the community `diagram-design` skill and sends it as an image | Olano team |
+| [integrations/last30days](integrations/last30days) | Integration | An agent researches what was said in the last 30 days with the community `last30days` skill: dated, linked evidence, and a weekly brief | Olano team |
 
 ## Ways to take part
 

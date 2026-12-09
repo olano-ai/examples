@@ -7,6 +7,12 @@ would like credit.
 
 ## Unreleased
 
+### Added
+
+- `integrations/last30days`: an agent researches what was said in the last 30
+  days with the community `last30days` Agent Skill, with two sample runs and a
+  weekly schedule. Run on Olano `main` after 1.1.1.
+
 ## 2026-12-09
 
 ### Added
