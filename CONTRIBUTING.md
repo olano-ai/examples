@@ -1,15 +1,27 @@
 # Contributing to Olano examples
 
-Thanks for adding an example. The bar is simple: someone on a fresh Olano
+Thanks for sharing what you built. This repository grows through its community: every example here was a real problem for someone, and yours will save the next person the same work. The bar is simple: someone on a fresh Olano
 install can follow your README from top to bottom and get the output you show.
 
 ## What belongs here
 
-- **Integrations** (`integrations/<name>/`): Olano working with another
-  open-source project, such as an Agent Skill, an MCP server, an API or a tool.
-- Sample agents and small end-to-end recipes are welcome too. Propose a new
-  top-level folder in your pull request if none fits, and add it to the Layout
-  table in the README.
+Anything that helps someone else do more with Olano:
+
+| Kind | Folder | For example |
+|---|---|---|
+| Agents | `agents/<name>/` | A support agent, a bookkeeper, a research assistant, with its config and prompt files |
+| Integrations | `integrations/<name>/` | An Agent Skill or an open-source tool working with Olano |
+| MCP servers | `mcp/<name>/` | A public or local MCP server, including niche and special-purpose ones, and what to ask it |
+| API recipes | `apis/<name>/` | An agent calling a payment, mapping, weather or internal API |
+| Demos | `demos/<name>/` | A small team of agents doing a whole job, with screenshots or a video link |
+| Ideas | `ideas/<name>.md` | An example you would like to see built |
+
+Not sure where yours fits? Open a pull request anyway and say so; a maintainer
+will help place it. Small is fine: one agent and one conversation that taught
+you something is a good example.
+
+You keep the credit: add your name or GitHub handle to the "By" column of the
+Examples table and to the changelog line.
 
 Changes to Olano itself go to [olano-ai/olano](https://github.com/olano-ai/olano),
 not here.
@@ -17,7 +29,8 @@ not here.
 ## One example, one folder
 
 Name the folder in lowercase with hyphens, after the thing it shows
-(`integrations/diagram-design`). Inside it:
+(`integrations/diagram-design`). An agent's `agent.json5` must hold no keys:
+refer to them by name. Inside it:
 
 - `README.md` (required), with these parts in this order:
   1. One paragraph: what the example shows and why it is useful.
@@ -51,17 +64,20 @@ link to a separate repository instead.
 ## Sending a pull request
 
 1. Fork the repository and create a branch.
-2. Add your folder, and a row for it in the Examples table in the README.
+2. Add your folder, a row for it in the Examples table in the README, and a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
 3. Open a pull request that says what the example shows, the Olano version you
    ran it on, and anything a reviewer needs in order to try it.
 
 A maintainer will run the example before merging. Expect questions if a step
 does not reproduce.
 
-## Reporting a problem
+## Other ways to help
 
-If an example no longer works, open an issue with the example's name, your
-Olano version, the step that failed and the error text.
+- **Suggest an example**: open an issue with the "Example idea" form, or add a file under `ideas/`.
+- **Report a broken example**: open an issue with the "Broken example" form (the example's name, your Olano version, the step that failed and the error text).
+- **Try someone else's example** and say in its pull request or issue whether it reproduced for you.
+
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

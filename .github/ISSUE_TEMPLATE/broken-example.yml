@@ -1,0 +1,24 @@
+name: Broken example
+description: An example no longer works as its README says
+labels: [broken]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Which example?
+      placeholder: integrations/diagram-design
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Your Olano version
+    validations:
+      required: true
+  - type: textarea
+    id: step
+    attributes:
+      label: The step that failed, and what happened
+      description: Paste the error text. Remove any keys or personal data first.
+    validations:
+      required: true

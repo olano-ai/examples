@@ -1,0 +1,32 @@
+name: Example idea
+description: Suggest an example you would like to see, or one you plan to build
+labels: [idea]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What would the example show?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Agent, Integration, MCP server, API recipe, Demo, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help, and how?
+  - type: textarea
+    id: needs
+    attributes:
+      label: What does it need?
+      description: Accounts, keys (names only), other projects, hardware.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I would like to build this myself
