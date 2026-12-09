@@ -18,19 +18,22 @@ channel.
 
 ## Steps
 
-1. **Install the skill.** Copy the folder `skills/diagram-design` from the
-   skill's repository into the `skills/` folder of your Olano home, so that
-   it sits at `~/.olano/skills/diagram-design/SKILL.md`:
+1. **Install the skill.** In a chat with AgentFather:
+
+   > Install the diagram-design skill from github.com/cathrynlavery/diagram-design
+
+   AgentFather reads the repository, tells you the skill it found and its
+   license, and asks you to approve the install. It then installs the skill for
+   every agent and records where it came from.
+
+   This uses the skill installer that is on Olano's `main` branch (install
+   from source to get it; it will be in the next packaged release). On an older
+   Olano, copy the folder yourself instead:
 
    ```bash
    git clone --depth 1 https://github.com/cathrynlavery/diagram-design /tmp/diagram-design
    cp -r /tmp/diagram-design/skills/diagram-design ~/.olano/skills/
    ```
-
-   A tool that lets AgentFather do this from a chat ("install the skill from
-   this GitHub repository"), check the license and record the source is in
-   development and not yet in a released Olano. The sample below was installed
-   with that tool; the result on disk is the same folder.
 
 2. **Restart the agent** so it discovers the new skill (ask AgentFather, or use
    the agent's page in the dashboard).
@@ -58,4 +61,4 @@ channel.
 `olano-turn.html` was made on 2026-12-09 by adapting the skill's architecture
 template (skill version 2.6, commit `28471cd`) and `olano-turn.png` is that
 file rendered by Olano's `render_html_image` at 1100 px wide. The run used
-Olano 1.1.1 plus the installer under development.
+Olano 1.1.1 with the skill installer from `main`.
