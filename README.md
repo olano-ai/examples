@@ -19,13 +19,10 @@ the exact steps, and the output to expect.
 |---|---|
 | [integrations/diagram-design](integrations/diagram-design) | An agent draws a diagram with the community `diagram-design` skill and sends it as an image |
 
-## Contributing an example
+## Contributing
 
-- Keep it small and runnable: a reader should be able to follow the README
-  from top to bottom on a fresh Olano install.
-- Say which Olano version it was run on, and include real output.
-- Never commit keys, tokens or personal data. Third-party projects stay in
-  their own repositories; link to them and name their license.
+Examples are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the checklist: what
+an example folder holds, what its README must say, and what never to commit.
 
 ## License
 

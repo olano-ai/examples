@@ -18,15 +18,19 @@ channel.
 
 ## Steps
 
-1. **Install the skill.** In a chat with AgentFather:
+1. **Install the skill.** Copy the folder `skills/diagram-design` from the
+   skill's repository into the `skills/` folder of your Olano home, so that
+   it sits at `~/.olano/skills/diagram-design/SKILL.md`:
 
-   > Install the diagram-design skill from github.com/cathrynlavery/diagram-design for my Support agent.
+   ```bash
+   git clone --depth 1 https://github.com/cathrynlavery/diagram-design /tmp/diagram-design
+   cp -r /tmp/diagram-design/skills/diagram-design ~/.olano/skills/
+   ```
 
-   AgentFather fetches the repository into its workspace and installs the
-   folder `skills/diagram-design` for that agent (it will ask you to approve).
-   A one-step "install from GitHub" tool that also checks the license and
-   records the source is in development and not yet in a released Olano;
-   until then AgentFather does it in two steps.
+   A tool that lets AgentFather do this from a chat ("install the skill from
+   this GitHub repository"), check the license and record the source is in
+   development and not yet in a released Olano. The sample below was installed
+   with that tool; the result on disk is the same folder.
 
 2. **Restart the agent** so it discovers the new skill (ask AgentFather, or use
    the agent's page in the dashboard).
