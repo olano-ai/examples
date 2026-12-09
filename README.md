@@ -15,9 +15,7 @@ the exact steps, and the output to expect.
 
 ## Examples
 
-| Example | What it shows |
-|---|---|
-| [integrations/diagram-design](integrations/diagram-design) | An agent draws a diagram with the community `diagram-design` skill and sends it as an image |
+The first examples are on their way.
 
 ## Contributing an example
 
