@@ -1,0 +1,244 @@
+{
+  "results": [
+    {
+      "id": "32596788-6e14-40cd-8a5f-e6689616cdd1",
+      "text": "Dana Whitlock started a six-week knee rehabilitation plan with Sam after ACL surgery.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 1.0847674921329293,
+        "reranker": 0.9863289300404254,
+        "semantic": 0.6846432089805603,
+        "keyword": 0.20000000298023224
+      }
+    },
+    {
+      "id": "4749bad5-6c83-4b17-81ba-1444cf3e06bb",
+      "text": "Dana Whitlock started a six-week knee rehabilitation plan with Sam after ACL surgery, with two sessions per week | When: 2026-12-10 | Where: Copperleaf Physio clinic | Involving: Dana Whitlock, Sam (rehabilitation therapist) | Context: plan to rehabilitate the knee after ACL surgery; duration six weeks with two sessions weekly",
+      "fact_type": "world",
+      "entities": null,
+      "context": "Copperleaf Physio patient preferences and treatment context",
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": "31ac63e6-f9d8-442d-a8b2-1ee35dd672c8",
+      "metadata": {},
+      "chunk_id": "[REDACTED:high_entropy]",
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": null,
+      "scores": {
+        "final": 1.0785920910595206,
+        "reranker": 0.9807139233431568,
+        "semantic": 0.5896870073582833,
+        "keyword": 0.6000000238418579
+      }
+    },
+    {
+      "id": "941329bc-de30-4b7f-80d6-cccb91ab9c52",
+      "text": "Dana Whitlock prefers early appointments before 8:30 am.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": null,
+      "occurred_end": null,
+      "mentioned_at": "2026-12-10T08:36:29.435302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 1.041437501877019,
+        "reranker": 0.9467617877165087,
+        "semantic": 0.7071098685264587,
+        "keyword": 0.20000000298023224
+      }
+    },
+    {
+      "id": "aa939add-2179-430c-b3b4-e6b8685eafde",
+      "text": "Dana Whitlock prefers early appointments before 8:30 am and prefers appointment reminders by text rather than email | When: 2026-12-10 | Where: Copperleaf Physio clinic | Involving: Dana Whitlock | Context: scheduling preferences to accommodate her 9:00 work start",
+      "fact_type": "world",
+      "entities": null,
+      "context": "Copperleaf Physio patient preferences and treatment context",
+      "occurred_start": null,
+      "occurred_end": null,
+      "mentioned_at": "2026-12-10T08:36:29.435302+00:00",
+      "document_id": "31ac63e6-f9d8-442d-a8b2-1ee35dd672c8",
+      "metadata": {},
+      "chunk_id": "[REDACTED:high_entropy]",
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": null,
+      "scores": {
+        "final": 1.0188638880404512,
+        "reranker": 0.9262403114372199,
+        "semantic": 0.6217683553695679,
+        "keyword": 0.6000000238418579
+      }
+    },
+    {
+      "id": "6ed36fa1-f865-435f-9e2d-a52eac5326fe",
+      "text": "Dana Whitlock prefers appointment reminders by text rather than email.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": null,
+      "occurred_end": null,
+      "mentioned_at": "2026-12-10T08:36:29.435302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 0.9956065480511812,
+        "reranker": 0.9050972656509043,
+        "semantic": 0.6463122753091034,
+        "keyword": 0.20000000298023224
+      }
+    },
+    {
+      "id": "9bf1f9f1-2f44-4e6b-9d11-e2b79f97cc06",
+      "text": "Sam is the rehabilitation therapist.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 0.00010689768374222037,
+        "reranker": 9.719712177394753e-05,
+        "semantic": 0.43657004833221436,
+        "keyword": null
+      }
+    },
+    {
+      "id": "ee9006de-f924-4438-b2d2-f42c01840d5a",
+      "text": "The rehabilitation plan has two sessions per week.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 0.00010488708762626222,
+        "reranker": 9.536897967881787e-05,
+        "semantic": 0.36815208196640015,
+        "keyword": null
+      }
+    },
+    {
+      "id": "b0c14d2f-bad5-417b-9c9b-74d2e5c9ceef",
+      "text": "The rehabilitation plan lasts six weeks.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 0.00010183606293777502,
+        "reranker": 9.259482398338361e-05,
+        "semantic": 0.3917197714186015,
+        "keyword": null
+      }
+    },
+    {
+      "id": "4bb33f53-a0cb-4110-896c-6a55d93a625b",
+      "text": "The rehabilitation plan is at Copperleaf Physio clinic.",
+      "fact_type": "observation",
+      "entities": null,
+      "context": null,
+      "occurred_start": "2026-12-10T00:00:00+00:00",
+      "occurred_end": "2027-01-21T00:00:00+00:00",
+      "mentioned_at": "2026-12-10T08:36:29.425302+00:00",
+      "document_id": null,
+      "metadata": {},
+      "chunk_id": null,
+      "tags": [
+        "appointments",
+        "patient:Dana Whitlock",
+        "physio"
+      ],
+      "source_fact_ids": null,
+      "proof_count": 1,
+      "scores": {
+        "final": 8.775045941403262e-05,
+        "reranker": 7.978743589948258e-05,
+        "semantic": 0.3487230747177055,
+        "keyword": null
+      }
+    }
+  ],
+  "trace": null,
+  "entities": null,
+  "chunks": null,
+  "source_facts": null,
+  "source_facts_truncated": null,
+  "documents": null
+}

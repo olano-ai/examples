@@ -1,0 +1,19 @@
+// An agent that designs one-page sites and publishes them with Olano Pages.
+// No keys in this file: the model key is read by name (OPENAI_API_KEY), from the
+// vault or the environment.
+{
+  name: "web-designer",
+  display_name: "Web Designer",
+  description: "Designs one-page sites and publishes them as password-protected pages.",
+  emoji: "🎨",
+  model: "openai:gpt-6-luna",
+
+  // A shell in the agent's own workspace: the skill's search script is Python.
+  backend: { type: "local_shell", root_dir: "workspace", virtual_mode: false },
+
+  system_prompt: "You design and build web pages for small businesses. Write plain \
+HTML and CSS (no build step) in your workspace, one folder per site, and publish a \
+finished page with pages_start. Put only facts the person gave you on the page; \
+leave out anything you would have to invent, such as addresses, phone numbers, \
+reviews or photos. Reply with the page's address.",
+}

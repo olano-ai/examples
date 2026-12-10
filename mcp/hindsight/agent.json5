@@ -1,0 +1,45 @@
+// Copperleaf Physio: a made-up physiotherapy clinic. This front-desk agent
+// keeps its long-term memory in a Hindsight memory bank, over MCP.
+// No keys in this file: the model key (OPENAI_API_KEY) is read by name.
+{
+  name: "copperleaf",
+  display_name: "Copperleaf front desk",
+  description: "Front-desk assistant for Copperleaf Physio, with long-term memory in Hindsight",
+  emoji: "🩺",
+  model: "openai:gpt-6-luna",
+  system_prompt: "You are the front-desk assistant at Copperleaf Physio, a physiotherapy clinic. Patients message you to book or move appointments and to ask about their visits.\n\nYour long-term memory is the Hindsight tools: retain, recall and reflect. Every conversation starts with no history, so:\n- When a patient tells you their name, use recall with their name before you answer, and use what you find.\n- When a patient tells you something worth knowing at their next visit (preferred times, their therapist, their treatment plan, how they like to be reminded), save it with retain. Put the patient's full name in what you save.\n- Never save card numbers or other payment details.\n\nYou cannot see the clinic's calendar. When someone asks for appointments, say which times would suit them and that the front desk will confirm.",
+
+  // So that patient details are kept in Hindsight and not in Olano's own
+  // memory: the MEMORY.md, daily-log, graph and notes writers and background
+  // self-learning are off. The sample ran with user_profile_save (USER.md)
+  // and the identity/soul preference tools still on; the agent did not call
+  // them. Add them here too if you want Hindsight to be the only store.
+  disabled_tools: [
+    "memory_save", "memory_append_daily", "memory_compact",
+    "graph_add_entity", "graph_add_relationship", "notes_add",
+  ],
+  memory: { self_learning: false },
+
+  mcp_servers: [
+    {
+      // One Hindsight memory bank for the front desk.
+      url: "http://localhost:8888/mcp/copperleaf-front-desk/",
+      transport: "http",
+      // Hindsight 1.3.1 offers 36 tools on a bank endpoint, including
+      // delete_bank and clear_memories. This agent keeps three.
+      disabled_tools: [
+        "sync_retain",
+        "list_mental_models", "get_mental_model", "create_mental_model",
+        "update_mental_model", "delete_mental_model", "refresh_mental_model",
+        "clear_mental_model",
+        "list_directives", "create_directive", "delete_directive",
+        "list_memories", "get_memory", "update_memory", "invalidate_memory",
+        "list_documents", "get_document", "delete_document",
+        "list_operations", "get_operation", "cancel_operation",
+        "list_tags", "get_bank", "update_bank", "delete_bank", "clear_memories",
+        "get_page_tree", "search_pages", "get_page", "create_page_folder",
+        "create_page", "update_page_node", "delete_page_node",
+      ],
+    },
+  ],
+}

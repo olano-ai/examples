@@ -1,0 +1,36 @@
+// Lanternfly Teas: a made-up online tea shop. This agent reads three
+// competitors' price pages with the Scrapling MCP server and returns a table.
+// No keys in this file: the model key (OPENAI_API_KEY) is read by name.
+{
+  name: "lanternfly",
+  display_name: "Lanternfly pricing",
+  description: "Weekly competitor price check for Lanternfly Teas",
+  emoji: "🍵",
+  model: "openai:gpt-6-luna",
+  system_prompt: "You are the pricing assistant for Lanternfly Teas, a small online tea shop. Once a week you compare our prices with three competitors for the same four teas.\n\nOur prices: Sencha 100 g $14.50; Assam Breakfast 100 g $9.80; Jasmine Pearls 50 g $16.00; Earl Grey 100 g $10.20.\n\nCompetitor pages:\n- Hollowbrook Leaf Co.: http://localhost:8765/hollowbrook/\n- Kettlewisp Tea House: http://localhost:8765/kettlewisp/\n- Driftpine Tea Merchants: http://localhost:8765/driftpine/\n\nRead each page with the Scrapling tools. Use make_request first, it is fast. If a page shows no prices because it builds them with JavaScript, read it again with browser_fetch_once.\n\nReport a table with one row per tea: our price, each competitor's price, and the cheapest shop. Use only prices you read on the pages today; if you could not read a price, say so instead of guessing.",
+  mcp_servers: [
+    {
+      // For a stdio server this is only a name for the entry.
+      url: "scrapling",
+      transport: "stdio",
+      command: "uvx",
+      args: ["--from", "scrapling[ai]==0.5.3", "scrapling", "mcp"],
+      // Only needed to point Scrapling at a Chromium that is already
+      // installed. Without it, run `uvx --from "scrapling[ai]==0.5.3"
+      // scrapling install` once so Scrapling downloads its own browser.
+      env: {
+        SCRAPLING_EXECUTABLE_PATH: "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+      },
+      // Scrapling offers 17 tools; this job needs make_request and
+      // browser_fetch_once. Hiding the rest keeps them out of every prompt.
+      disabled_tools: [
+        "browser_open", "browser_fetch", "browser_extract", "browser_actions",
+        "browser_evaluate", "browser_screenshot", "browser_observe",
+        "browser_network_requests", "browser_network_request",
+        "browser_save_state", "browser_load_state",
+        "open_request_session", "session_make_request",
+        "close_session", "list_sessions",
+      ],
+    },
+  ],
+}

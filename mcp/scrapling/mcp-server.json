@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "scrapling": {
+      "command": "uvx",
+      "args": ["--from", "scrapling[ai]==0.5.3", "scrapling", "mcp"],
+      "env": {
+        "SCRAPLING_EXECUTABLE_PATH": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+      },
+      "disabled_tools": [
+        "browser_open", "browser_fetch", "browser_extract", "browser_actions",
+        "browser_evaluate", "browser_screenshot", "browser_observe",
+        "browser_network_requests", "browser_network_request",
+        "browser_save_state", "browser_load_state",
+        "open_request_session", "session_make_request",
+        "close_session", "list_sessions"
+      ]
+    }
+  }
+}

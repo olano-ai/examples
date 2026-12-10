@@ -12,6 +12,30 @@ would like credit.
 - `integrations/last30days`: an agent researches what was said in the last 30
   days with the community `last30days` Agent Skill, with two sample runs and a
   weekly schedule. Run on Olano `main` after 1.1.1.
+- `integrations/claude-seo`: an agent audits a small test website with the
+  community `claude-seo` Agent Skills, writes a report with the evidence, and
+  schedules a weekly re-check. Run on Olano `main` after 1.1.1.
+- `integrations/hyperframes`: an agent turns a short brief into a 12-second
+  vertical MP4 with HeyGen's HyperFrames (skills and CLI 0.10.30), including
+  a fix asked for in plain words. Run on Olano `main` after 1.1.1.
+- `integrations/kokoro-voice`: an agent records a meeting-point voice note
+  with a local Kokoro-82M speech server (Kokoro-FastAPI), set as Olano's
+  custom text-to-speech provider. Run on Olano `main` after 1.1.1.
+- `integrations/opencode`: an agent hands a bug report to OpenCode (1.19.6)
+  with Olano's Coding agents toolkit, inside its own Docker sandbox; OpenCode
+  fixes it, runs the tests and adds a test in the same session. Run on Olano
+  `main` after 1.1.1.
+- `integrations/ui-ux-pro-max`: an agent designs a landing page with the
+  community `ui-ux-pro-max` Agent Skill and publishes it with Olano Pages,
+  with desktop and phone screenshots and a run without the skill. Run on
+  Olano `main` after 1.1.1.
+- `mcp/hindsight`: a clinic front-desk agent remembers a patient between two
+  separate conversations with Hindsight (1.3.1), a self-hosted memory server
+  connected over HTTP MCP. Run on Olano `main` after 1.1.1.
+- `mcp/scrapling`: an agent compares competitors' prices with the Scrapling
+  MCP server (0.5.3), including a page that builds its prices with JavaScript
+  and one that hides instructions for AI assistants. Run on Olano `main` after
+  1.1.1.
 
 ## 2026-12-09
 

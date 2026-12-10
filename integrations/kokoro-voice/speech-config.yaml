@@ -1,0 +1,10 @@
+# The speech block of config.yaml used in the sample. Config -> Speech in the
+# dashboard writes the same keys. Only text-to-speech is set: Kokoro does not
+# transcribe, so speech-to-text is left as it was.
+speech:
+  tts:
+    provider: custom
+    url: http://localhost:8880/v1/audio/speech
+    model: kokoro
+    voice: af_heart
+    audio_format: opus
