@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "route-plan",
+      "agentId": "main",
+      "name": "Plan the day's route",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 7 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Plan today's pickup route from the bookings in memory, shortest drive first, and send it to Rhiannon."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "551234987"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+// Whetstone Mobile Sharpening: Rhiannon's assistant
+{
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace",
+      userTimezone: "Europe/London",
+      model: { primary: "openai/gpt-6-luna" },
+    },
+  },
+  channels: {
+    telegram: {
+      enabled: true,
+      botToken: "${TELEGRAM_BOT_TOKEN}",
+      dmPolicy: "allowlist",
+      allowFrom: ["551234987"],
+    },
+  },
+  mcp: {
+    servers: {
+      time: { command: "uvx", args: ["mcp-server-time", "--local-timezone=Europe/London"] },
+    },
+  },
+}

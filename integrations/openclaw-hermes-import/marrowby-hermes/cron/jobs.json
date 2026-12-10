@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": "parts-order",
+      "name": "Monday parts order",
+      "prompt": "List the parts we are still waiting on from the repair notes in memory and draft this week's parts order for Ngaio to approve.",
+      "skills": [
+        "repair-estimate"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "deliver": "discord:284019937465000001"
+    }
+  ],
+  "updated_at": "2026-12-09T20:00:00+13:00"
+}

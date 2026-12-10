@@ -25,6 +25,11 @@ would like credit.
   with Olano's Coding agents toolkit, inside its own Docker sandbox; OpenCode
   fixes it, runs the tests and adds a test in the same session. Run on Olano
   `main` after 1.1.1.
+- `integrations/openclaw-hermes-import`: AgentFather moves an assistant from
+  an OpenClaw or a Hermes Agent home into Olano from an uploaded zip: a plan
+  first, then the agent, its memory, skills, jobs, MCP server and channel,
+  with keys listed by name only. Two made-up homes and a real run on each.
+  Run on Olano `main` from `1a0628b`.
 - `integrations/ui-ux-pro-max`: an agent designs a landing page with the
   community `ui-ux-pro-max` Agent Skill and publishes it with Olano Pages,
   with desktop and phone screenshots and a run without the skill. Run on
