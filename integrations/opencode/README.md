@@ -20,9 +20,9 @@ fixed it, ran the tests, and then added a test in the same session.
   it).
 - Docker, so the agent has an Olano sandbox: the `lionclaw_docker` backend in
   [agent.json5](agent.json5). The sandbox image needs Node.js with npm (Olano
-  fetches OpenCode with npm), and this example's project needs Python 3 and
+  installs OpenCode with npm), and this example's project needs Python 3 and
   git.
-- Network from the sandbox to the npm registry (the first run downloads
+- Network from the sandbox to the npm registry (the first run installs
   OpenCode) and to the model provider. agent.json5 sets `network: "bridge"`,
   because a sandbox block that names no network gets none. Agents on a managed
   deployment always have a networked sandbox.
@@ -31,7 +31,7 @@ fixed it, ran the tests, and then added a test in the same session.
 - A model key, by name. The sample used `openai/gpt-6-luna` for OpenCode and
   `openai:gpt-6-luna` for the agent, with `OPENAI_API_KEY` in Olano's vault.
   Olano passes OpenCode only the key that model needs, for that run.
-- OpenCode is third-party and is not bundled with Olano. The first run fetches
+- OpenCode is third-party and is not bundled with Olano. The first run installs
   the release Olano pins, `opencode-ai` 1.19.6, from npm; OpenCode stays in its
   own repository under its own license.
 
@@ -101,16 +101,21 @@ tool calls and results, Folio's replies and the final diff.
   add `security: { tools: { coding_agent_run: { approval: "always" } } }`.
   Profiles and the shell toggle cover coding runs on `main` from `c978559`
   (olano PR #70); the sample ran on an earlier commit.
-- **Memory.** OpenCode itself peaked at 1,275 MB, and the npm process that
-  starts it held another 278 MB for the whole run. In the sample run the
-  sandbox reached its 2 GB limit, up to 776 MB of it file cache from the
-  download, and the runs finished. In one of three runs that day OpenCode was
-  killed at the limit after 116 seconds: the result said the connection had
-  closed, Folio started a second run on its own, which fixed the bug, and the
-  turn took 214 seconds. Give the sandbox more than 2 GB if the machine has
-  it; a larger limit was not tested.
-- **The first run downloads OpenCode.** In the sample, npm's cache grew by
-  about 910 MB. Later runs in the same sandbox reuse it.
+- **Memory.** The sample ran on an earlier commit, where OpenCode was started
+  through npx and the npm process held another 278 MB beside it for the whole
+  run; in one of three runs that day OpenCode was killed at the 2 GB limit
+  after 116 seconds (Folio started a second run on its own, which fixed the
+  bug). On `main` from `ffa19f7` (olano PR #73) the first run installs the
+  pinned release and later runs start it directly, with no npm process beside
+  it. In five runs of a similar small fix after that change, none was killed:
+  OpenCode reached 1.3 to 1.6 GB in a 2 GB sandbox and about 700 MB in a
+  768 MB one, where the fix took about twice as long. 768 MB is the floor,
+  not a comfortable size.
+- **The first run installs OpenCode.** The install takes about 412 MB of disk
+  and npm's cache about 484 MB more. On `main` from `ffa19f7` the install is
+  kept in the folder every sandbox on the deployment shares for installed
+  tools, so later runs reuse it, including other agents' runs and runs after a
+  sandbox is rebuilt.
 - **A session stays in its folder.** A follow-up continues the session only
   in the folder it started in; for another folder the agent starts a new one.
 - **Where it runs.** Inside the agent's sandbox, with the sandbox's network

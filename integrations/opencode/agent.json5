@@ -9,16 +9,15 @@
   model: "openai:gpt-6-luna",
 
   // Olano's Docker sandbox: OpenCode runs inside it, in a project folder of
-  // the workspace. It needs the network, to fetch OpenCode on first use and to
+  // the workspace. It needs the network, to install OpenCode on first use and to
   // reach the model provider, and a sandbox block has none unless it says so.
   // On a managed deployment every agent already gets a networked sandbox, and
   // `backend: { type: "local_shell" }` (the default) is enough there.
   backend: { type: "lionclaw_docker", persistent: true, network: "bridge" },
 
   // OpenCode needs at least 768 MB of sandbox memory, and the project's own
-  // tests run in the same sandbox. The sample used 2 GB, and in one of its
-  // three runs OpenCode was killed at that limit (see the README): give it
-  // more if you can.
+  // tests run in the same sandbox and share its memory. The sample used 2 GB;
+  // see the README for what was measured before and after olano PR #73.
   sandbox: { memory: "2g" },
 
   // The Coding agents (OpenCode) toolkit.
