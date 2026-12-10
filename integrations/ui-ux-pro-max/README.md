@@ -50,6 +50,14 @@ pixels wide through Olano Pages.*
    for every agent (89 files, 3.8 MB). This route does not record where the
    skill came from, so note the commit yourself.
 
+   On Olano's `main` from `bd0cfad` (olano PR #66), steps 1 and 2 are one
+   step: the installer finds skills under `.claude/skills/`, so ask
+   AgentFather to install `ui-ux-pro-max` from the repository, optionally at
+   commit `95b29e8302d486bb41278b3e0d3602637d7e059a`, and it records the
+   source and commit itself. The repository holds two skills named
+   `ui-styling`; name that one by its path if you want it. The sample ran
+   before that change.
+
 3. **Ask for the page in plain words.** Make the agent from
    [agent.json5](agent.json5) after step 2 (or restart it, so it discovers
    the skill), then:
@@ -113,7 +121,8 @@ tried here.
   their HTML through a shell command, and Olano's host shell turned every long
   dash in the command into a plain hyphen: the page reads "yourself-and an
   appetite", and both page titles have a hyphen where the agents wrote a long
-  dash. This comes from Olano, not from the skill.
+  dash. This came from Olano, not from the skill, and is fixed on `main` from
+  `2931abb` (olano PR #67): the host shell keeps the text as written.
 - **Page addresses are shared by the whole deployment.** The control agent's
   first choice, `hollowmere-ceramics`, was already taken by the first agent;
   it checked and used `hollowmere-ceramics-studio` instead.

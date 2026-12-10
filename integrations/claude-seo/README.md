@@ -119,7 +119,9 @@ Why it is useful:
   the version you name to `git clone --branch`, which accepts branch and tag
   names only. Asking for the commit
   `f317970ffd379e0ace12876190f6d08695323f64` failed with "Remote branch ... not
-  found in upstream origin"; the tag `v2.7.1` is that same commit.
+  found in upstream origin"; the tag `v2.7.1` is that same commit. On Olano's
+  `main` from `bd0cfad` (olano PR #66) a full 40-character commit works too,
+  and the installer records it; a short commit id is refused.
 - **`localhost` is wherever the agent's shell runs.** If your agent's shell runs
   in a sandbox container, `localhost` is that container, not your computer:
   give it your public address instead. That case, and auditing a public site,
