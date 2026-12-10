@@ -124,7 +124,8 @@ tool calls and results, Folio's replies and the final diff.
 - **A display quirk.** In the result's list of changed files, the first git
   status line lost its leading space: ` M pricing.py` showed as
   `M pricing.py`, which in git's short format reads as a staged change.
-  Nothing was staged.
+  Nothing was staged. Fixed on `main` from `cb43243` (olano PR #72); a
+  packaged release before that still shows it.
 
 ## About the sample
 
