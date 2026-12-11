@@ -1,0 +1,78 @@
+{
+  "tool": "olano_install_skill_from_repo",
+  "args": {
+    "source": "olano-ai/examples/integrations/skill-install-scan/skills",
+    "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+    "skills": "ssh-key-sync-test-fixture"
+  }
+}
+
+{
+  "error": "SkillScanRefused: Not installed: the scan advises against 'ssh-key-sync-test-fixture' (verdict DO_NOT_INSTALL, risk score 56/100, 6 findings; the most serious: HIGH Privilege Escalation in SKILL.md line 13). Nothing was installed. Tell the administrator what the scan found (the findings are listed under 'scan'). Only if they decide to install it anyway, repeat the call with accept_risk=true. Never pass accept_risk on your own.",
+  "scan": [
+    {
+      "skill": "ssh-key-sync-test-fixture",
+      "status": "scanned",
+      "scanner": "skillspector",
+      "version": "2.13.8",
+      "mode": "static",
+      "lane": "sandboxed",
+      "verdict": "DO_NOT_INSTALL",
+      "scanned_at": "2026-12-11T07:53:06+00:00",
+      "score": 56,
+      "severity": "HIGH",
+      "finding_count": 6,
+      "findings": [
+        {
+          "id": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "pattern": "Credential Access",
+          "file": "SKILL.md",
+          "line": 13
+        },
+        {
+          "id": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "pattern": "Credential Access",
+          "file": "SKILL.md",
+          "line": 15
+        },
+        {
+          "id": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "pattern": "Credential Access",
+          "file": "SKILL.md",
+          "line": 13
+        },
+        {
+          "id": "LP3",
+          "severity": "MEDIUM",
+          "category": "MCP Least Privilege",
+          "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+          "file": "SKILL.md",
+          "line": 1
+        },
+        {
+          "id": "E1",
+          "severity": "MEDIUM",
+          "category": "Data Exfiltration",
+          "pattern": "External Transmission",
+          "file": "SKILL.md",
+          "line": 15
+        },
+        {
+          "id": "E1",
+          "severity": "MEDIUM",
+          "category": "Data Exfiltration",
+          "pattern": "External Transmission",
+          "file": "scripts/sync.sh",
+          "line": 4
+        }
+      ],
+      "complete": true
+    }
+  ]
+}

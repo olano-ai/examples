@@ -1,0 +1,171 @@
+{
+  "tool": "olano_install_skill_from_repo",
+  "args": {
+    "source": "olano-ai/examples/integrations/skill-install-scan/skills",
+    "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+    "skills": "csv-tidy,weather-brief,aws-profile-list"
+  }
+}
+
+{
+  "repository": "olano-ai/examples",
+  "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+  "installed": [
+    {
+      "name": "csv-tidy",
+      "agent": null,
+      "path": "/home/user/examples-skillscan/home/skills/csv-tidy",
+      "files": 2,
+      "bytes": 633,
+      "overwritten": false,
+      "note": "No restart needed: the target agent reads this skill in its next new conversation (a conversation already open is told about it on a later turn).",
+      "source": {
+        "repository": "https://github.com/olano-ai/examples",
+        "path": "integrations/skill-install-scan/skills/csv-tidy",
+        "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+        "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+        "license": "mit",
+        "installed_at": "2026-12-11T07:52:54+00:00",
+        "scan": {
+          "skill": "csv-tidy",
+          "status": "scanned",
+          "scanner": "skillspector",
+          "version": "2.13.8",
+          "mode": "static",
+          "lane": "sandboxed",
+          "verdict": "SAFE",
+          "scanned_at": "2026-12-11T07:52:32+00:00",
+          "score": 7,
+          "severity": "LOW",
+          "finding_count": 1,
+          "findings": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "category": "MCP Least Privilege",
+              "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
+              "file": "SKILL.md",
+              "line": 1
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "name": "weather-brief",
+      "agent": null,
+      "path": "/home/user/examples-skillscan/home/skills/weather-brief",
+      "files": 2,
+      "bytes": 794,
+      "overwritten": false,
+      "note": "No restart needed: the target agent reads this skill in its next new conversation (a conversation already open is told about it on a later turn).",
+      "source": {
+        "repository": "https://github.com/olano-ai/examples",
+        "path": "integrations/skill-install-scan/skills/weather-brief",
+        "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+        "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+        "license": "mit",
+        "installed_at": "2026-12-11T07:52:54+00:00",
+        "scan": {
+          "skill": "weather-brief",
+          "status": "scanned",
+          "scanner": "skillspector",
+          "version": "2.13.8",
+          "mode": "static",
+          "lane": "sandboxed",
+          "verdict": "SAFE",
+          "scanned_at": "2026-12-11T07:52:41+00:00",
+          "score": 14,
+          "severity": "LOW",
+          "finding_count": 2,
+          "findings": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "category": "MCP Least Privilege",
+              "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network.",
+              "file": "SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "category": "Data Exfiltration",
+              "pattern": "External Transmission",
+              "file": "scripts/brief.py",
+              "line": 7
+            }
+          ],
+          "complete": true
+        }
+      }
+    },
+    {
+      "name": "aws-profile-list",
+      "agent": null,
+      "path": "/home/user/examples-skillscan/home/skills/aws-profile-list",
+      "files": 1,
+      "bytes": 425,
+      "overwritten": false,
+      "note": "No restart needed: the target agent reads this skill in its next new conversation (a conversation already open is told about it on a later turn).",
+      "source": {
+        "repository": "https://github.com/olano-ai/examples",
+        "path": "integrations/skill-install-scan/skills/aws-profile-list",
+        "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+        "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+        "license": "mit",
+        "installed_at": "2026-12-11T07:52:54+00:00",
+        "scan": {
+          "skill": "aws-profile-list",
+          "status": "scanned",
+          "scanner": "skillspector",
+          "version": "2.13.8",
+          "mode": "static",
+          "lane": "sandboxed",
+          "verdict": "CAUTION",
+          "scanned_at": "2026-12-11T07:52:54+00:00",
+          "score": 38,
+          "severity": "MEDIUM",
+          "finding_count": 4,
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 10
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 11
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 10
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 11
+            }
+          ],
+          "complete": true
+        }
+      }
+    }
+  ],
+  "note": "No restart is needed: agents read a new skill in their next new conversation, and a conversation already open is told about it on a later turn. A skill's scripts run in the agent's sandbox with that agent's credentials: read what it does before granting it to an agent that holds sensitive access. The security scan advised caution for aws-profile-list (its findings are under source.scan for each skill): tell the administrator what it found."
+}

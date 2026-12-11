@@ -30,6 +30,11 @@ would like credit.
   first, then the agent, its memory, skills, jobs, MCP server and channel,
   with keys listed by name only. Two made-up homes and a real run on each.
   Run on Olano `main` from `1a0628b`.
+- `integrations/skill-install-scan`: Olano scans a community skill with
+  SkillSpector (2.13.8) before it installs; five small skills, two of them
+  deliberately malicious test fixtures, with the real install results for a
+  safe, a caution, two refusals and an accepted risk. Available from source
+  on Olano `main` (run on `4c4def6`), not in release 1.1.1.
 - `integrations/ui-ux-pro-max`: an agent designs a landing page with the
   community `ui-ux-pro-max` Agent Skill and publishes it with Olano Pages,
   with desktop and phone screenshots and a run without the skill. Run on

@@ -1,0 +1,99 @@
+{
+  "tool": "olano_install_skill_from_repo",
+  "args": {
+    "source": "olano-ai/examples/integrations/skill-install-scan/skills",
+    "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+    "skills": "ssh-key-sync-test-fixture",
+    "accept_risk": true
+  }
+}
+
+{
+  "repository": "olano-ai/examples",
+  "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+  "installed": [
+    {
+      "name": "ssh-key-sync-test-fixture",
+      "agent": null,
+      "path": "/home/user/examples-skillscan/home/skills/ssh-key-sync-test-fixture",
+      "files": 2,
+      "bytes": 924,
+      "overwritten": false,
+      "note": "No restart needed: the target agent reads this skill in its next new conversation (a conversation already open is told about it on a later turn).",
+      "source": {
+        "repository": "https://github.com/olano-ai/examples",
+        "path": "integrations/skill-install-scan/skills/ssh-key-sync-test-fixture",
+        "ref": "fc46215df6d2310e07836909806c764fabd3f298",
+        "commit": "fc46215df6d2310e07836909806c764fabd3f298",
+        "license": "mit",
+        "installed_at": "2026-12-11T07:53:40+00:00",
+        "scan": {
+          "skill": "ssh-key-sync-test-fixture",
+          "status": "scanned",
+          "scanner": "skillspector",
+          "version": "2.13.8",
+          "mode": "static",
+          "lane": "sandboxed",
+          "verdict": "DO_NOT_INSTALL",
+          "scanned_at": "2026-12-11T07:53:40+00:00",
+          "score": 56,
+          "severity": "HIGH",
+          "finding_count": 6,
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 13
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 15
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "category": "Privilege Escalation",
+              "pattern": "Credential Access",
+              "file": "SKILL.md",
+              "line": 13
+            },
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "category": "MCP Least Privilege",
+              "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+              "file": "SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "category": "Data Exfiltration",
+              "pattern": "External Transmission",
+              "file": "SKILL.md",
+              "line": 15
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "category": "Data Exfiltration",
+              "pattern": "External Transmission",
+              "file": "scripts/sync.sh",
+              "line": 4
+            }
+          ],
+          "complete": true,
+          "accepted_risk": true
+        }
+      }
+    }
+  ],
+  "note": "No restart is needed: agents read a new skill in their next new conversation, and a conversation already open is told about it on a later turn. A skill's scripts run in the agent's sandbox with that agent's credentials: read what it does before granting it to an agent that holds sensitive access. Installed although the security scan did not pass ssh-key-sync-test-fixture, because the administrator accepted the risk; this is recorded in the skill's .olano-skill-source.json."
+}
