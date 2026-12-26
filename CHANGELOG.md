@@ -47,6 +47,10 @@ would like credit.
   and one that hides instructions for AI assistants. Run on Olano `main` after
   1.1.1.
 
+### Changed
+
+- `README.md`: a new layout with a banner, a quick start and a gallery of results.
+
 ## 2026-12-09
 
 ### Added

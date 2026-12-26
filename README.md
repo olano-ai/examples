@@ -1,30 +1,65 @@
-# Olano examples
+<a id="readme-top"></a>
 
-A community collection of things people have built with
-[Olano](https://github.com/olano-ai/olano), the open-source runtime for AI
-agents: agents, integrations, MCP servers, API recipes and demos you can run
-yourself and learn from.
+<h1 align="center">
+  <img src="docs/images/banner.png" alt="Olano Examples. Real agent runs you can copy." width="100%">
+</h1>
 
-**Built something with Olano? Share it here.** A small, working example helps
-the next person get started faster than any documentation can, and you get
-credit for it. See [CONTRIBUTING.md](CONTRIBUTING.md); a first example can be
-one folder with one README.
+<div align="center">
 
-## What you will find
+**Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-| Folder | What it holds |
-|---|---|
-| [`agents/`](agents) | Agents worth copying: a config, its prompt files, and what it is good at |
-| [`integrations/`](integrations) | Olano working with another open-source project, such as an Agent Skill or a tool |
-| [`mcp/`](mcp) | MCP servers connected to an agent: public ones, local ones, unusual ones, and what to ask once they are connected |
-| [`apis/`](apis) | Recipes for calling an external API from an agent |
-| [`demos/`](demos) | End-to-end walkthroughs: a small team of agents doing a real job, with screenshots or a link to a video |
-| [`ideas/`](ideas) | Not built yet: write-ups of examples you would like to see, for someone to pick up |
+[![11 examples](https://img.shields.io/badge/examples-11-ff5a26?labelColor=161614)](#all-examples)
+[![License MIT](https://img.shields.io/badge/license-MIT-ff5a26?labelColor=161614)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=ff5a26&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff5a26?labelColor=161614)](CONTRIBUTING.md)
 
-Each example is one folder with its own README: what it shows, what you need,
-the exact steps, and the output to expect.
+[**Quick start**](#quick-start) · [**See the results**](#see-the-results) · [**All examples**](#all-examples) · [**Share yours**](#share-your-example)
 
-## Examples
+</div>
+
+This is a community collection of things built with [Olano](https://github.com/olano-ai/olano), the
+open-source platform for running AI agents. Each example is one folder with what you need, the steps,
+real output and the versions used.
+
+## Quick start
+
+1. [Install Olano](https://github.com/olano-ai/olano#quick-start) and connect a model provider.
+2. Pick an example. [diagram-design](integrations/diagram-design) is a good first one: your agent
+   draws a diagram and sends it as an image.
+3. Check **What you need** in its README, then follow the steps.
+
+## See the results
+
+These images come from the example runs. The businesses in them are made up.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="integrations/diagram-design"><img src="integrations/diagram-design/olano-turn.png" alt="Architecture diagram of one agent turn in Olano" width="100%"></a><br>
+      <a href="integrations/diagram-design"><b>Draw a diagram</b></a><br>
+      Ask in chat and get an image back.
+    </td>
+    <td width="50%" valign="top">
+      <a href="integrations/hyperframes"><img src="integrations/hyperframes/contact-sheet.webp" alt="Four frames from a vertical promo video for a bicycle shop" width="100%"></a><br>
+      <a href="integrations/hyperframes"><b>Make a promo video</b></a><br>
+      Turn a short brief into an MP4.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="mcp/scrapling"><img src="mcp/scrapling/shops-as-a-person-sees-them.png" alt="Three made-up tea shops with their price lists" width="100%"></a><br>
+      <a href="mcp/scrapling"><b>Compare competitor prices</b></a><br>
+      Read three shops, including one with hidden instructions for AI.
+    </td>
+    <td width="50%" valign="top">
+      <a href="mcp/hindsight"><img src="mcp/hindsight/hindsight-bank.png" alt="A Hindsight memory bank in its dashboard" width="100%"></a><br>
+      <a href="mcp/hindsight"><b>Remember a patient</b></a><br>
+      Keep a treatment plan from one conversation to the next.
+    </td>
+  </tr>
+</table>
+
+## All examples
 
 | Example | Kind | What it shows | By |
 |---|---|---|---|
@@ -40,17 +75,30 @@ the exact steps, and the output to expect.
 | [mcp/hindsight](mcp/hindsight) | MCP server | A clinic front desk remembers a patient's treatment plan and preferences from one conversation to the next with Hindsight, a self-hosted memory server | Olano team |
 | [mcp/scrapling](mcp/scrapling) | MCP server | An agent compares three competitors' tea prices with the Scrapling MCP server, including a page built by JavaScript and one that hides instructions for AI assistants | Olano team |
 
-## Ways to take part
+## Find your way around
 
-- **Share an example.** Follow [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
-- **Suggest one.** Open an issue with the "Example idea" form, or add a short write-up under `ideas/`.
-- **Improve one.** Fix a step that no longer works, add a screenshot, or note a newer Olano version it runs on.
-- **Tell us it broke.** Open an issue with the "Broken example" form.
+| Folder | What it holds |
+| --- | --- |
+| [`integrations/`](integrations) | Olano working with another open-source project |
+| [`mcp/`](mcp) | MCP servers connected to an agent, and what to ask them |
+| [`agents/`](agents) | Agents to copy, with their config and prompts. **Yours could be the first.** |
+| [`apis/`](apis) | Recipes for calling an external API. **Yours could be the first.** |
+| [`demos/`](demos) | A whole job done from start to finish. **Yours could be the first.** |
+| [`ideas/`](ideas) | Examples you would like someone to build |
 
-What changed and when is in [CHANGELOG.md](CHANGELOG.md). Everyone taking part
-is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+## Share your example
 
-## License
+<a href="CONTRIBUTING.md"><img src="docs/images/contribute.png" alt="Share your example. One folder with one README is enough." width="100%"></a>
 
-MIT. See [LICENSE](LICENSE). Third-party projects that an example uses stay in
-their own repositories under their own licenses.
+Built something with Olano? A small, working example is enough, and you get credit in the table.
+
+- **Share one.** Follow the [contributing guide](CONTRIBUTING.md) and open a pull request.
+- **Suggest one.** [Open an example idea](https://github.com/olano-ai/examples/issues/new?template=example-idea.yml).
+- **Tell us one broke.** [Report the step that failed](https://github.com/olano-ai/examples/issues/new?template=broken-example.yml).
+
+[Contributing guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
+Released under the [MIT License](LICENSE). Third-party projects stay in their own repositories under
+their own licenses.
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
