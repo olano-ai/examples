@@ -8,10 +8,11 @@
 
 **Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-[![11 examples](https://img.shields.io/badge/examples-11-ff5a26?labelColor=161614)](#all-examples)
-[![License MIT](https://img.shields.io/badge/license-MIT-ff5a26?labelColor=161614)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=ff5a26&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff5a26?labelColor=161614)](CONTRIBUTING.md)
+[![11 examples](https://img.shields.io/badge/examples-11-2b6cb0?labelColor=161614)](#all-examples)
+[![License MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=161614)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=2b6cb0&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fexamples%2Fbadges%2Fclones.json&color=2b6cb0&labelColor=161614)](#clones)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2b6cb0?labelColor=161614)](CONTRIBUTING.md)
 
 [**Quick start**](#quick-start) · [**See the results**](#see-the-results) · [**All examples**](#all-examples) · [**Share yours**](#share-your-example)
 
@@ -85,6 +86,14 @@ These images come from the example runs. The businesses in them are made up.
 | [`apis/`](apis) | Recipes for calling an external API. **Yours could be the first.** |
 | [`demos/`](demos) | A whole job done from start to finish. **Yours could be the first.** |
 | [`ideas/`](ideas) | Examples you would like someone to build |
+
+## Star history
+
+[![Star history chart](https://api.star-history.com/svg?repos=olano-ai/examples&type=Date)](https://star-history.com/#olano-ai/examples&Date)
+
+## Clones
+
+<img src="https://raw.githubusercontent.com/olano-ai/olano/stats/examples/charts/traffic.svg" alt="Cumulative clones for olano-ai/examples since the first recorded day">
 
 ## Share your example
 
