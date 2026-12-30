@@ -8,7 +8,7 @@
 
 **Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-[![12 examples](https://img.shields.io/badge/examples-12-2b6cb0?labelColor=161614)](#all-examples)
+[![13 examples](https://img.shields.io/badge/examples-13-2b6cb0?labelColor=161614)](#all-examples)
 [![License MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=161614)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=2b6cb0&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
 [![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fexamples%2Fbadges%2Fclones.json&color=2b6cb0&labelColor=161614)](#clones)
