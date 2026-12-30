@@ -1,0 +1,37 @@
+// Wrenfield Kayaks: a made-up kayak rental site. This agent finds out why its
+// page is slow and broken with Chrome DevTools, then edits the site's files.
+// No keys in this file: the model key (OPENAI_API_KEY) is read by name.
+{
+  name: "wrenfield",
+  display_name: "Wrenfield web",
+  description: "Looks after the Wrenfield Kayaks website: finds faults with Chrome DevTools and fixes them.",
+  emoji: "🛶",
+  model: "openai:gpt-6-luna",
+
+  // Reading and editing files is all the fix needs, so there is no shell.
+  backend: { type: "filesystem" },
+
+  system_prompt: "You look after the Wrenfield Kayaks website. Its files are in projects/shop in your workspace, and the running site is http://localhost:8790/, which serves those files as they are: a saved change shows on the next page load.\n\nWhen someone reports a problem, measure before you change anything. Open the page with the Chrome DevTools tools, read the console errors and the network requests, and record a performance trace with a reload. Look into the insights that matter. Then read the code, find the cause, and make the smallest edits that fix it. Do not change server.py or trips.json.\n\nAfterwards load the page again, check that the console is clean, and record a second trace. Report in plain words: what was wrong, which lines you changed, and the numbers before and after. Give only numbers you read from a trace.",
+
+  mcp_servers: [
+    {
+      // One chrome-devtools-mcp process, kept running by mcp-proxy (see the
+      // README). Added directly as a stdio server it would start again, with a
+      // new browser, for every tool call.
+      url: "http://127.0.0.1:8931/mcp",
+      transport: "http",
+      // Of the 38 tools, this job needs nine. Hiding the rest keeps them out
+      // of every prompt.
+      disabled_tools: [
+        "click", "close_page", "drag", "emulate", "evaluate_script", "fill",
+        "fill_form", "get_css_styles", "get_devtools_comments", "handle_dialog",
+        "hover", "lighthouse_audit", "new_page", "open_devtools",
+        "performance_analyze_custom_track", "performance_stop_trace",
+        "press_key", "resize_page", "resolve_devtools_comment",
+        "reveal_in_devtools", "screencast_start", "screencast_stop",
+        "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot",
+        "type_text", "upload_file", "wait_for",
+      ],
+    },
+  ],
+}
