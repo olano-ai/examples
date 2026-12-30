@@ -138,6 +138,9 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
   non-admin members`. That is the protection you want on a phone line, so the
   receptionist script writes the callback itself. Keep that file out of Harbour's
   workspace: what the agent can read, a caller can ask for.
+- **The callback file holds personal data.** Names and phone numbers are stored as
+  plain text, in a file only the user running the script can read. Delete the rows
+  you have dealt with.
 - **Do not swap in the OpenAI-compatible API here.** Olano has one, and LiveKit
   could use it as its model directly, but a turn that arrives there runs with the
   owner's standing. That suits your own apps, not strangers on a phone.

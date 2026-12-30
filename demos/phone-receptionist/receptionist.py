@@ -90,7 +90,9 @@ class Receptionist(Agent):
             "calling_from": self._caller_number,
             "reason": reason,
         }
-        with open(CALLBACKS_FILE, "a", encoding="utf-8") as f:
+        # Names and phone numbers: a new file is readable by this user only.
+        fd = os.open(CALLBACKS_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with open(fd, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         return f"Written down. The shop will call {number}."
 
