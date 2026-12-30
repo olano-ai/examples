@@ -8,7 +8,7 @@
 
 **Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-[![11 examples](https://img.shields.io/badge/examples-11-2b6cb0?labelColor=161614)](#all-examples)
+[![12 examples](https://img.shields.io/badge/examples-12-2b6cb0?labelColor=161614)](#all-examples)
 [![License MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=161614)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=2b6cb0&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
 [![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fexamples%2Fbadges%2Fclones.json&color=2b6cb0&labelColor=161614)](#clones)
@@ -64,6 +64,7 @@ These images come from the example runs. The businesses in them are made up.
 
 | Example | Kind | What it shows | By |
 |---|---|---|---|
+| [demos/phone-receptionist](demos/phone-receptionist) | Demo | A phone receptionist built with LiveKit Agents forwards callers' questions to an Olano agent, which answers from the shop's files as a read-only outside caller; callbacks are written down | Olano team |
 | [integrations/claude-seo](integrations/claude-seo) | Integration | An agent audits a website with the community `claude-seo` skills, explains the top fixes in plain words and books itself a weekly re-check | Olano team |
 | [integrations/diagram-design](integrations/diagram-design) | Integration | An agent draws a diagram with the community `diagram-design` skill and sends it as an image | Olano team |
 | [integrations/hyperframes](integrations/hyperframes) | Integration | An agent turns a short brief into a rendered MP4 with HeyGen's open-source HyperFrames skills and CLI | Olano team |
@@ -84,7 +85,7 @@ These images come from the example runs. The businesses in them are made up.
 | [`mcp/`](mcp) | MCP servers connected to an agent, and what to ask them |
 | [`agents/`](agents) | Agents to copy, with their config and prompts. **Yours could be the first.** |
 | [`apis/`](apis) | Recipes for calling an external API. **Yours could be the first.** |
-| [`demos/`](demos) | A whole job done from start to finish. **Yours could be the first.** |
+| [`demos/`](demos) | A whole job done from start to finish |
 | [`ideas/`](ideas) | Examples you would like someone to build |
 
 ## Star history
