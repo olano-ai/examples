@@ -1,0 +1,4 @@
+# The home-wide switch for the MCP endpoint (Config > External access).
+external_access:
+  mcp:
+    enabled: true
