@@ -8,7 +8,7 @@
 
 **Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-[![13 examples](https://img.shields.io/badge/examples-13-2b6cb0?labelColor=161614)](#all-examples)
+[![16 examples](https://img.shields.io/badge/examples-16-2b6cb0?labelColor=161614)](#all-examples)
 [![License MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=161614)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=2b6cb0&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
 [![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fexamples%2Fbadges%2Fclones.json&color=2b6cb0&labelColor=161614)](#clones)
@@ -75,6 +75,9 @@ These images come from the example runs. The businesses in them are made up.
 | [integrations/opencode](integrations/opencode) | Integration | An agent hands a bug to OpenCode, the open-source coding agent, inside its own Docker sandbox: the cause, a one-line fix, the tests, and a follow-up in the same session | Olano team |
 | [integrations/skill-install-scan](integrations/skill-install-scan) | Integration | Every community skill is scanned with SkillSpector before it installs: a safe, a caution and two refused skills (one would send your SSH key out), and how an administrator accepts the risk | Olano team |
 | [integrations/ui-ux-pro-max](integrations/ui-ux-pro-max) | Integration | An agent designs a one-page site with the community `ui-ux-pro-max` skill and publishes it with Olano Pages, with a run without the skill for comparison | Olano team |
+| [mcp/chrome-devtools](mcp/chrome-devtools) | MCP server | An agent finds out why a web page is slow and a trip is missing with Chrome DevTools (console, network, performance traces), fixes the code and measures again: 3.1 s to 0.4 s | Olano team |
+| [mcp/context7](mcp/context7) | MCP server | A developer agent looks up a library's current documentation with Context7 before writing code: the script ran in 3 of 3 tries with it and 0 of 3 without | Olano team |
+| [mcp/graphiti](mcp/graphiti) | MCP server | An account agent files a contract and two amendments in Graphiti, a self-hosted knowledge graph with dates on every fact, and says which fee and deadline applied to an old invoice | Olano team |
 | [mcp/hindsight](mcp/hindsight) | MCP server | A clinic front desk remembers a patient's treatment plan and preferences from one conversation to the next with Hindsight, a self-hosted memory server | Olano team |
 | [mcp/scrapling](mcp/scrapling) | MCP server | An agent compares three competitors' tea prices with the Scrapling MCP server, including a page built by JavaScript and one that hides instructions for AI assistants | Olano team |
 

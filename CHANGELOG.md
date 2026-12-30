@@ -13,6 +13,12 @@ would like credit.
   over x402 (Python package 2.32.0), after a person approves the price and the
   seller's address, with spending limits enforced in code. Run on Olano `main`
   at `18e50c9` (version 1.2.2), with a purchase settled on Base Sepolia.
+- `mcp/chrome-devtools`: an agent debugs a slow, broken web page with the
+  Chrome DevTools MCP server (1.17.0), fixes the code and measures it again.
+  Run on Olano `main` at `18e50c9`.
+- `mcp/context7`: a developer agent reads a library's current documentation
+  with the hosted Context7 MCP server before writing code, compared with the
+  same model without it. Run on Olano `main` at `18e50c9`.
 - `demos/phone-receptionist`: a phone receptionist built with LiveKit Agents
   (1.9.7) forwards callers' questions to an Olano agent over Olano's MCP
   endpoint and writes down callback requests. Run with real SIP calls on a
@@ -48,6 +54,10 @@ would like credit.
   community `ui-ux-pro-max` Agent Skill and publishes it with Olano Pages,
   with desktop and phone screenshots and a run without the skill. Run on
   Olano `main` after 1.1.1.
+- `mcp/graphiti`: an account agent files a contract and two amendments in
+  Graphiti (MCP server 2.0.0), a self-hosted knowledge graph that dates every
+  fact, then answers which terms applied to two old invoices and which apply
+  today. Run on Olano 1.2.2.
 - `mcp/hindsight`: a clinic front-desk agent remembers a patient between two
   separate conversations with Hindsight (1.3.1), a self-hosted memory server
   connected over HTTP MCP. Run on Olano `main` after 1.1.1.
