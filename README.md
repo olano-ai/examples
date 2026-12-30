@@ -64,6 +64,7 @@ These images come from the example runs. The businesses in them are made up.
 
 | Example | Kind | What it shows | By |
 |---|---|---|---|
+| [demos/phone-receptionist](demos/phone-receptionist) | Demo | A phone receptionist built with LiveKit Agents forwards callers' questions to an Olano agent, which answers from the shop's files as a read-only outside caller; callbacks are written down | Olano team |
 | [integrations/claude-seo](integrations/claude-seo) | Integration | An agent audits a website with the community `claude-seo` skills, explains the top fixes in plain words and books itself a weekly re-check | Olano team |
 | [integrations/diagram-design](integrations/diagram-design) | Integration | An agent draws a diagram with the community `diagram-design` skill and sends it as an image | Olano team |
 | [integrations/hyperframes](integrations/hyperframes) | Integration | An agent turns a short brief into a rendered MP4 with HeyGen's open-source HyperFrames skills and CLI | Olano team |
@@ -85,7 +86,7 @@ These images come from the example runs. The businesses in them are made up.
 | [`mcp/`](mcp) | MCP servers connected to an agent, and what to ask them |
 | [`agents/`](agents) | Agents to copy, with their config and prompts. **Yours could be the first.** |
 | [`apis/`](apis) | Recipes for calling an external API. **Yours could be the first.** |
-| [`demos/`](demos) | A whole job done from start to finish. **Yours could be the first.** |
+| [`demos/`](demos) | A whole job done from start to finish |
 | [`ideas/`](ideas) | Examples you would like someone to build |
 
 ## Star history
