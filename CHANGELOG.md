@@ -39,6 +39,10 @@ would like credit.
   community `ui-ux-pro-max` Agent Skill and publishes it with Olano Pages,
   with desktop and phone screenshots and a run without the skill. Run on
   Olano `main` after 1.1.1.
+- `mcp/graphiti`: an account agent files a contract and two amendments in
+  Graphiti (MCP server 2.0.0), a self-hosted knowledge graph that dates every
+  fact, then answers which terms applied to two old invoices and which apply
+  today. Run on Olano 1.2.2.
 - `mcp/hindsight`: a clinic front-desk agent remembers a patient between two
   separate conversations with Hindsight (1.3.1), a self-hosted memory server
   connected over HTTP MCP. Run on Olano `main` after 1.1.1.

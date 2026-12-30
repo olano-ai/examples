@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "graphiti": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp/",
+      "disabled_tools": [
+        "add_triplet", "search_nodes", "summarize_saga", "build_communities",
+        "get_episode_entities", "get_entity_edge", "get_status",
+        "delete_entity_edge", "delete_episode", "clear_graph"
+      ]
+    }
+  }
+}
