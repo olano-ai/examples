@@ -220,8 +220,8 @@ The shop's facts are as fresh as the files: the agent reads them for each questi
   in the agent's history.
 - **Phone numbers can be faked.** `calling_from` is what the phone network reported,
   not proof of who called.
-- **Several calls at once.** Three simultaneous calls worked on 4 CPUs, and LiveKit
-  then marked that worker as full. Run more workers for more calls.
+- **Several calls at once.** Three simultaneous calls worked on 4 CPUs. LiveKit
+  stops sending calls to a worker whose CPU is too busy. Run more workers for more calls.
 
 ## About the sample
 
