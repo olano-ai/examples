@@ -4,6 +4,7 @@ An MCP server connected to an Olano agent. Say how it is added (its address, or 
 
 | Example | Server | What it shows |
 |---|---|---|
+| [context7](context7) | [Context7](https://github.com/upstash/context7), hosted, over HTTP, no account needed | A developer agent reads a library's current documentation before writing code, compared with the same agent without it |
 | [hindsight](hindsight) | [Hindsight](https://github.com/hindsightai/hindsight), self-hosted in Docker, over HTTP | A clinic front desk remembers a patient's plan and preferences from one conversation to the next |
 | [scrapling](scrapling) | [Scrapling](https://github.com/D4Vinci/Scrapling), a local (stdio) server started with `uvx` | An agent compares competitors' prices, including a page built by JavaScript and one that hides instructions for AI assistants |
 
