@@ -43,16 +43,16 @@ deadline that applied in each month, and lists the terms in force today.
    It is ready when `curl http://localhost:8000/health` answers
    `{"status":"healthy","service":"graphiti-mcp"}`.
 
-   The sample ran the same image, key and volume with the host's network
-   (`--network host`) and the sample machine's web proxy instead of the `-p`
-   line, and without `BROWSER=0`. The `-p` form was only checked as far as the
-   health answer and an MCP connection.
+   The dashboard run described in [About the sample](#about-the-sample) used
+   this command, plus the settings the sample machine needs for its web proxy.
+   The conversations saved here came from an earlier run with the host's network
+   (`--network host`) instead of the `-p` line, and without `BROWSER=0`.
 
 2. **Create the agent.** On the **Agents** page, create an agent from scratch
-   named `rowan`, choose the model, and on its **Overview** tab paste the
-   `system_prompt` text from [agent.json5](agent.json5). The prompt does most of
-   the work here; [Good to know](#good-to-know) says why it is worded the way it
-   is.
+   named `rowan`, choose the model, and on its **Overview** tab paste
+   [system-prompt.txt](system-prompt.txt) into **System prompt**. It saves when
+   you click outside the box. The prompt does most of the work here;
+   [Good to know](#good-to-know) says why it is worded the way it is.
 
 3. **Keep contract terms out of Olano's own memory.** Olano loads its own
    memory into every conversation, so a term saved there would be answered
@@ -60,12 +60,13 @@ deadline that applied in each month, and lists the terms in force today.
    agent.json5), switch off `memory_save`, `memory_append_daily`,
    `memory_compact`, `graph_add_entity`, `graph_add_relationship`, `notes_add`
    and `user_profile_save`. The sample also switched off `web_search`, which the
-   agent had tried to use in an earlier run, and set
-   `memory: { self_learning: false }`.
+   agent had tried to use in an earlier run. On the **Overview** tab, under
+   **Memory**, switch off **Self-learning**.
 
 4. **Add Graphiti on the agent's MCP tab.** Choose **Add MCP server**, then
-   **JSON**, paste [mcp-server.json](mcp-server.json), then **Test connection**
-   and **Save server**, and press **Reload agent**. The server offers 13 tools;
+   **JSON**, paste [mcp-server.json](mcp-server.json) and press **Connect**. When
+   it says **Connection ready**, press **Save server**, then **Reload agent**.
+   The card then reads **3/13 tools enabled**. The server offers 13 tools;
    the entry keeps `add_memory`, `search_memory_facts` and `get_episodes`, and
    switches off the rest, `clear_graph` and `delete_episode` included.
 
@@ -110,9 +111,10 @@ deadline that applied in each month, and lists the terms in force today.
    right for all of them: the payment deadline dates from 1 October 2025 and the
    repair time from 1 March 2025.
 
-Steps 2 to 4 were not clicked through in the dashboard for the sample: the
-agent was created from [agent.json5](agent.json5) as its configuration file, and
-the four messages were sent as separate one-off runs on the same Olano install.
+The replies above are from separate one-off runs of the agent in
+[agent.json5](agent.json5). Clicking through these steps in the dashboard and
+sending the same four messages in its chat gave the same values, in different
+words.
 
 ## Good to know
 
@@ -174,10 +176,12 @@ the four messages were sent as separate one-off runs on the same Olano install.
   call), [what-graphiti-stored.md](what-graphiti-stored.md) (the ten facts and
   their dates) and [terms-over-time.png](terms-over-time.png) (drawn for this
   example from those dates; Graphiti does not make this picture).
-- **What was and was not tested.** Run for real: Graphiti in Docker (host
-  networking, see step 1), Olano connecting to it with this server entry, three
-  filing conversations and one question, the stored facts read back from the
-  database, the same documents filed for three more made-up customers, and the
-  restart test. Not tested: the dashboard clicks in steps 2 to 4 and typing in
-  the dashboard chat, contracts uploaded as files, Neo4j instead of FalkorDB,
-  other models, and an Olano Cloud deployment.
+- **What was and was not tested.** Run for real: Graphiti in Docker, Olano
+  connecting to it with this server entry, three filing conversations and one
+  question, the stored facts read back from the database, the same documents
+  filed for three more made-up customers, and the restart test. Then once more
+  from start to finish with the Docker command in step 1 and a new agent made in
+  the dashboard, steps 2 to 6 clicked and typed in a browser: every replaced
+  term was closed on the right date, the answers were right, and the facts were
+  still there after a save and a restart. Not tested: contracts uploaded as
+  files, Neo4j instead of FalkorDB, other models, and an Olano Cloud deployment.
