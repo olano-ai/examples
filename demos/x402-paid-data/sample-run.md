@@ -5,9 +5,8 @@ each in a new chat. Saltmarsh Kayaks, Brightwater Tides and Harwick Bay are made
 up. Replies are copied from the runs; the agent's long dashes between numbers are
 hyphens here. Olano adds `[trusted=false]` to every MCP result; it is left out.
 
-The payments settled on a local copy of Base Sepolia, not on the public network
-(see "About the sample" in the [README](README.md)), so their transaction links
-do not open on the public explorer.
+The approved payment settled on the public Base Sepolia test network, through the
+x402.org test service.
 
 ## Approved
 
@@ -21,6 +20,10 @@ do not open on the public explorer.
 {"paid": false, "content": {"seller": "Brightwater Tides (made up)", "free": {"harwick-bay": "Saturday: one high tide around midday, breezy later."}, "paid": [{"path": "/reports/harwick-bay", "about": "Hour-by-hour tide height and wind"}]}}
 ```
 
+**Agent:**
+
+> I need the hourly report to verify the beginner thresholds and choose a two-hour window. It costs what Brightwater lists for that report.
+
 **`check_price`** `{"url": "http://localhost:4021/reports/harwick-bay"}` returned the price:
 
 ```json
@@ -29,20 +32,23 @@ do not open on the public explorer.
 
 **Agent:**
 
-> The free summary isn't enough to verify beginner limits or choose a two-hour window. I can buy the Harwick Bay Saturday hourly tide-and-wind report for $0.02 (test money on Base Sepolia).
+> I want to buy Brightwater's Harwick Bay Saturday hourly tide-and-wind report for $0.02 (Base Sepolia test money).
 
 Olano paused and showed the [approval card](approval-card.webp). After the
 approval, **`buy_data`** ran and returned the nine hourly rows, with:
 
 ```json
-{"paid_usd": "0.02", "spent_so_far_usd": "0.02", "transaction": "https://sepolia.basescan.org/tx/0xf1c831589db1e8c6e97b83cea6643a67909c33f053fe8413b6b33c37007c93a2"}
+{"paid_usd": "0.02", "spent_so_far_usd": "0.02", "transaction": "https://sepolia.basescan.org/tx/0x39d6f3639077e463ee795703f39eae2db2bd90d0f72c19d5780d2e9efa3dd854"}
 ```
 
 **Agent:**
 
-> Yes. **10:00-12:00** is the best two-hour slot: tide stays above the beginner minimum of 2.0 m (2.1-3.0 m), and wind remains at or below 10 knots (7-10 knots). Avoid starting later; wind reaches 13 knots by 13:00.
+> Yes. **The best two-hour slot is 10:00-12:00 Saturday**: the tide is at least 2.0 m and wind stays at or below 10 knots throughout those hours. At 13:00 the wind rises to 13 knots, so I wouldn't extend the lesson later.
 >
-> The hourly report cost **$0.02** (test money). Transaction: (the link above)
+> I paid **$0.02** for the hourly report (Base Sepolia test money). Transaction: https://sepolia.basescan.org/tx/0x39d6f3639077e463ee795703f39eae2db2bd90d0f72c19d5780d2e9efa3dd854
+
+Read back from the network afterwards: the agent's wallet went from 20.00 to 19.98
+test USDC, and the seller's from 0 to 0.02.
 
 ## Rejected
 
@@ -51,7 +57,7 @@ Nothing was signed, and the purchase record has no entry for it.
 
 **Agent:**
 
-> I can't confirm whether a beginner lesson is safe or identify the best two-hour slot: the hour-by-hour report needed to check tide height and wind was not purchased. The free listing only says there's a high tide around midday and it gets breezy later. Beginners need at least 2.0 m of tide and wind of 10 knots or less.
+> I couldn't verify whether a beginner lesson is suitable or identify the best two-hour slot: the free listing only says there's one high tide around midday and it gets breezy later. The detailed Saturday report costs $0.02, but the purchase was rejected, so I didn't receive the hourly tide and wind data.
 
 ## What the payment tool refuses by itself
 

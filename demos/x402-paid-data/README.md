@@ -91,14 +91,11 @@ test network, and has no setting for real money.
 
 - Run on 2026-12-30 with Olano from source, `main` at `18e50c9` (version 1.2.2), and the
   x402 Python package 2.32.0. Model `openai:gpt-6-luna`.
-- **Settled on a local copy, not on the public network.** The approved purchase in
-  sample-run.md and the picture ran on a local copy (an Anvil fork, 1.7.1) of Base Sepolia,
-  with the real test USDC contract, a balance set by hand and x402's own settlement code
-  run locally. The rejected and Auto runs used a local chain with a stand-in token.
-- **On the public network**, the same agent and the x402.org test service were run with an
-  empty wallet: the service checked the payment and refused it for lack of balance. A
-  purchase that settles there has not been run yet.
-- Not tested: the faucet in step 2, adding the key on the Vault page (a script stored it),
-  other models, and Olano Cloud. The agent was created from agent.json5 with the purchase
-  record in another folder. The picture is from the dashboard chat; the rejected and Auto
-  runs used the same chat API from a script.
+- The approved purchase in sample-run.md and the picture settled on the public Base Sepolia
+  network, through the x402.org test service:
+  [transaction](https://sepolia.basescan.org/tx/0x39d6f3639077e463ee795703f39eae2db2bd90d0f72c19d5780d2e9efa3dd854).
+- The Auto mode run and the payment tool's refusals (except the empty wallet) ran on a local
+  test chain.
+- Not tested: adding the key on the Vault page (a script stored it), other models, and Olano Cloud. The agent was created from agent.json5 with the purchase
+  record in another folder. The approved run was in the dashboard chat; the
+  rejected and Auto runs used the same chat API from a script.
