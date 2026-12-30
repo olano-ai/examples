@@ -12,6 +12,9 @@ would like credit.
 - `mcp/chrome-devtools`: an agent debugs a slow, broken web page with the
   Chrome DevTools MCP server (1.17.0), fixes the code and measures it again.
   Run on Olano `main` at `18e50c9`.
+- `mcp/context7`: a developer agent reads a library's current documentation
+  with the hosted Context7 MCP server before writing code, compared with the
+  same model without it. Run on Olano `main` at `18e50c9`.
 - `demos/phone-receptionist`: a phone receptionist built with LiveKit Agents
   (1.9.7) forwards callers' questions to an Olano agent over Olano's MCP
   endpoint and writes down callback requests. Run with real SIP calls on a
