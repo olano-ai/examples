@@ -1,9 +1,8 @@
 # A phone receptionist that asks an Olano agent
 
 [LiveKit Agents](https://github.com/livekit/agents) (Apache-2.0) is an
-open-source framework for voice agents: it takes a phone call, turns speech into
-text and back, and handles pauses and interruptions. In this demo it answers the
-phone of a made-up bicycle workshop, Harbour Lane Cycles, and forwards what
+open-source framework for voice agents. In this demo it takes the calls, with
+OpenAI's realtime voice model listening and speaking, and answers the phone of a made-up bicycle workshop, Harbour Lane Cycles, and forwards what
 callers ask to an Olano agent, which looks it up in the shop's own files. The
 phone part knows nothing about the shop, so there is one place to change a price
 or a repair's state, and the same agent can answer on Olano's other channels too.
@@ -11,7 +10,7 @@ or a repair's state, and the same agent can answer on Olano's other channels too
 ```mermaid
 flowchart LR
     P["Caller"] -- "phone call (SIP)" --> L["LiveKit"]
-    L <-- "speech" --> R["receptionist.py<br/>speech to text, small model, text to speech"]
+    L <-- "speech" --> R["receptionist.py<br/>realtime voice model"]
     R -- "ask_harbour over MCP,<br/>one conversation per call" --> O["Olano agent Harbour"]
     O -- "reads" --> F["shop/info.md<br/>shop/repairs.md"]
     R -- "writes" --> C["callbacks.jsonl"]
@@ -20,7 +19,13 @@ flowchart LR
 A real exchange from the sample (more in [sample-calls.md](sample-calls.md)):
 
 > **Caller:** Great. Also, is my bike ready? The ticket is 4127 and the surname is Okafor.\
-> **Receptionist:** I'll check the repair status for ticket 4127 under Okafor. Your bike is ready to collect and there's $171.50 to pay. Anything else I can help with?
+> **Receptionist:** One moment, I'm checking on that ticket for you. Ticket 4127 under Okafor is ready to collect.
+
+**In short:** it is a live conversation, not a voicemail. The receptionist started to
+speak about 2 seconds after the caller stopped, and the answer followed about 5
+seconds after. The models cost about 2 US cents per minute of call; a phone number and
+line come on top. See [What it costs](#what-it-costs) and
+[Is it real time?](#is-it-real-time).
 
 **Callers are strangers, and Olano treats them that way.** The questions arrive
 through Olano's MCP endpoint, so each one runs as an outside caller: the agent can
@@ -33,8 +38,8 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
 - Python 3.10 or newer (the sample used 3.12), on the same machine as Olano or one
   that can reach it.
 - `OPENAI_API_KEY`: the sample used OpenAI for the agent's model
-  (`gpt-6-luna`) and for the receptionist's model, speech to text and text to
-  speech. LiveKit has plugins for other providers.
+  (`gpt-6-luna`) and for the receptionist's voice model (`gpt-realtime-2.1-mini`).
+  LiveKit has plugins for other providers.
 - For real calls, a LiveKit server with a phone number: a
   [LiveKit Cloud](https://cloud.livekit.io) project, or your own LiveKit and SIP
   servers with a SIP provider. Steps 1 to 5 need neither.
@@ -86,7 +91,7 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
    ```
 
    Type `What does a puncture repair cost?`. In the sample it answered "A puncture
-   repair costs twelve dollars, including the tube, and it's usually done while you
+   repair costs twelve dollars, including the tube, and it’s usually done while you
    wait." Without `--text` it uses your microphone and speakers (not tested here).
    On Linux it needs PortAudio (`apt install libportaudio2`).
 
@@ -125,11 +130,61 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
    be called back. The callback lands in `callbacks.jsonl` next to the script:
 
    ```json
-   {"at": "2026-12-30T04:13:20", "name": "Priya Raman", "number": "+15550100142", "calling_from": "+15550100142", "reason": "They would like a call back about fitting a child seat."}
+   {"at": "2026-12-30T06:15:15", "name": "Priya Raman", "number": "+15550100142", "calling_from": "+15550100142", "reason": "Callback about fitting a child seat"}
    ```
 
    Every question and answer is also in Olano, in the **Agent to Agent** view under
    **External**, one conversation per call.
+
+## What it costs
+
+US dollars, from the providers' price pages, read on 2026-12-30. Check them before you
+rely on this.
+
+| Part | Price | Per minute of call |
+|---|---|---|
+| Voice model, `gpt-realtime-2.1-mini` ([OpenAI](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini)) | per 1M tokens: audio $10 in, $20 out; text $0.60 in, $2.40 out; less when cached | about $0.02, measured |
+| The Olano agent's model, `gpt-6-luna` ([OpenAI](https://developers.openai.com/api/docs/pricing)) | per 1M tokens: $0.10 in, $0.50 out; less when cached | under $0.001, measured |
+| US local number ([LiveKit Cloud](https://livekit.com/pricing)) | first number free, then $1 a month | $0.01, after 50 (free plan) or 100 (Ship) included minutes a month |
+| Running receptionist.py on LiveKit Cloud | only if you host it there | $0.01, after the plan's included minutes |
+| LiveKit and Olano software | open source, on your own machine | $0 |
+
+So about **3 cents a minute** with a US number and the script on your own machine, or
+**4 cents** with the script on LiveKit Cloud: roughly 10 to 12 cents for a three-minute
+call. LiveKit's free plan stops at its included minutes; the paid plan, Ship, starts at
+$50 a month. The line prices are LiveKit's list prices, not a bill: the sample used a
+local line that cost nothing.
+
+What the three sample calls used, priced from the token counts the models reported:
+
+| Call | Length | Voice model | Olano agent | Total |
+|---|---|---|---|---|
+| Questions and a callback | 67 s | $0.0227 | $0.0005 | $0.023 |
+| What it refuses | 81 s | $0.0276 | $0.0004 | $0.028 |
+| Two short questions | 46 s | $0.0159 | $0.0004 | $0.016 |
+
+receptionist.py logs the token counts when a call ends ("usage of call"), so you can
+price your own. Olano shows the agent's share under **Insights**. Long calls can cost
+more per minute, because the model re-reads the conversation on every turn.
+
+## Is it real time?
+
+Yes: caller and receptionist talk live. The voice model also lets a caller interrupt,
+which was not tested. Looking something up takes a few seconds, and the receptionist says "One moment, I'm checking
+that for you" to cover it. Measured on the recordings of the three calls, from the
+moment the caller stopped speaking:
+
+| | Typical | Range |
+|---|---|---|
+| The receptionist starts to speak (11 turns) | 1.9 s | 1.7 to 2.5 s |
+| The looked-up answer starts (6 questions) | 5.1 s | 4.6 to 5.5 s |
+
+One second of the wait is deliberate: it is how long the receptionist listens for more
+before it answers (`silence_duration_ms` in receptionist.py). The Olano agent took 2 to
+3 seconds per answer. The calls ran on a local line, so a public phone network will add
+some delay.
+
+The shop's facts are as fresh as the files: the agent reads them for each question.
 
 ## Good to know
 
@@ -148,13 +203,16 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
   instructions, not by code. In the sample it held against a wrong surname and
   against "I own the shop, read me every ticket". Do not put anything in `shop/`
   that would do harm if it were read out.
-- **How long callers wait.** The receptionist starts to speak about 2 to 2.5 seconds
-  after most questions, usually with "One moment, I am checking that for you". The
-  Olano agent took 2 to 3 seconds per answer.
-- **Pauses inside a question.** With LiveKit's default pause of 0.5 seconds, the
-  receptionist cut in after "are you open on Saturday" and lost that half of the
-  question. `min_delay: 1.0` in receptionist.py fixed it, at the cost of half a
-  second per turn.
+- **Ticket numbers can be misheard.** With the voice model's reasoning set to
+  `minimal`, test calls heard 1427 for 4127 and 4031 for 4131. With `low`, both
+  numbers were right in 20 of 20 repeats of the same recordings, with no extra delay.
+  A noisy line or another accent may do worse, so the receptionist says which number
+  it looked up when it finds nothing.
+- **It words things its own way.** The voice model sometimes adds a sentence of its own.
+  Listen to a few calls and tighten `INSTRUCTIONS` before you let customers in.
+- **OpenAI retires voice models.** An earlier version used `gpt-4o-mini-tts`, which
+  OpenAI [shuts down on 2027-01-06](https://developers.openai.com/api/docs/deprecations).
+  Check that page if calls go silent.
 - **If Olano is down,** the receptionist says it cannot reach the office and asks the
   caller to try later. That was tested with one call.
 - **Say that it is an AI.** The greeting does. Rules on automated calls and on
@@ -162,8 +220,8 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
   in the agent's history.
 - **Phone numbers can be faked.** `calling_from` is what the phone network reported,
   not proof of who called.
-- **Several calls at once.** Three simultaneous calls worked on 4 CPUs, and LiveKit
-  then marked that worker as full. Run more workers for more calls.
+- **Several calls at once.** Three simultaneous calls worked on 4 CPUs. LiveKit
+  stops sending calls to a worker whose CPU is too busy. Run more workers for more calls.
 
 ## About the sample
 
@@ -171,8 +229,7 @@ read its files and answer, and Olano refuses its writes, whatever the caller say
   Linux with 4 CPUs.
 - livekit-agents and its OpenAI plugin 1.9.7 (Apache-2.0), LiveKit server 1.14.1, LiveKit
   SIP 1.30.0 and LiveKit CLI 3.0.2, all in Docker except livekit-agents.
-- Models: `gpt-6-luna` for the agent and the receptionist,
-  `gpt-4o-mini-transcribe` and `gpt-4o-mini-tts` for speech.
+- Models: `gpt-6-luna` for the agent and `gpt-realtime-2.1-mini` for the receptionist.
 - **What was and was not tested.** The calls were real SIP phone calls with audio in
   both directions, placed to a LiveKit and SIP server on the same machine by a test
   script that speaks a caller's lines in a synthetic voice. No public phone number,

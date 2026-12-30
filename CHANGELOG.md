@@ -16,7 +16,8 @@ would like credit.
 - `demos/phone-receptionist`: a phone receptionist built with LiveKit Agents
   (1.9.7) forwards callers' questions to an Olano agent over Olano's MCP
   endpoint and writes down callback requests. Run with real SIP calls on a
-  local LiveKit server, on Olano `main` at `18e50c9` (1.2.2).
+  local LiveKit server, on Olano `main` at `18e50c9` (1.2.2). Includes what a
+  call costs and how long callers wait, both measured.
 - `integrations/last30days`: an agent researches what was said in the last 30
   days with the community `last30days` Agent Skill, with two sample runs and a
   weekly schedule. Run on Olano `main` after 1.1.1.
