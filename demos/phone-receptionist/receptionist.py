@@ -1,7 +1,7 @@
 """A phone receptionist (LiveKit Agents) that asks an Olano agent for the answers.
 
-LiveKit takes the call, turns speech into text and back, and handles pauses and
-interruptions. Everything the receptionist says about the shop comes from the
+LiveKit takes the call and OpenAI's realtime voice model listens and speaks.
+Everything the receptionist says about the shop comes from the
 Olano agent, reached through Olano's MCP endpoint as an outside caller.
 """
 
@@ -15,6 +15,8 @@ from livekit import agents, rtc
 from livekit.agents import Agent, AgentServer, AgentSession, RunContext, function_tool
 from livekit.agents.voice.room_io import RoomOptions
 from livekit.plugins import openai
+from openai.types.realtime import RealtimeReasoning
+from openai.types.realtime.realtime_audio_input_turn_detection import ServerVad
 
 import office
 
@@ -31,14 +33,19 @@ sentences at a time, no lists, no symbols.
 You know nothing about the shop yourself. For every question about hours,
 prices, services or a repair, call ask_office once with everything the caller
 asked, and pass on every part of its answer. Never answer from memory and never
-promise anything the office did not say. For a repair, first get the ticket
-number and the surname.
+promise anything the office did not say. An answer takes a few seconds, so just
+before every ask_office call say "One moment, I am checking that for you." and
+nothing else. When the answer comes, say it and stop. For a repair, first get the
+ticket number and the surname; if the office cannot find it, say which number and
+surname you checked.
 
-If the caller wants a person to call back, get their name and the reason, then
-use take_callback; it already has the number they are calling from. Say that
-someone will call only after take_callback has written it down in this call.
+You are the receptionist: if the office suggests a callback, offer to take one
+yourself. If the caller wants a person to call back, get their name and the
+reason, then use take_callback without speaking first; it already has the number
+they are calling from. Say that someone will call only after take_callback has
+written it down in this call.
 
-When the caller is done, use end_call, which says goodbye for you.
+When the caller is done, use end_call without speaking first: it says goodbye.
 """
 
 
@@ -49,10 +56,13 @@ class Receptionist(Agent):
         self._caller_number = caller_number
 
     async def on_enter(self) -> None:
-        self.session.say("Harbour Lane Cycles, this is the AI receptionist. How can I help?")
+        self.session.generate_reply(
+            instructions='Say exactly: "Harbour Lane Cycles, this is the AI receptionist. How can I help?"',
+            tool_choice="none",
+        )
 
     @function_tool
-    async def ask_office(self, ctx: RunContext, message: str) -> str:
+    async def ask_office(self, message: str) -> str:
         """Ask the office, which knows the shop's hours, prices and repair tickets.
 
         Args:
@@ -60,12 +70,10 @@ class Receptionist(Agent):
                 detail they gave. The office cannot hear the call.
         """
         try:
-            # An answer takes a few seconds; do not leave the caller in silence.
-            async with ctx.with_filler("One moment, I am checking that for you.", delay=0.3):
-                async with asyncio.timeout(ANSWER_TIMEOUT):
-                    # The thread id is set here, never by the model: one call is one
-                    # Olano conversation, and no caller can land in another's.
-                    return await office.ask(message, thread_id=self._call_id)
+            async with asyncio.timeout(ANSWER_TIMEOUT):
+                # The thread id is set here, never by the model: one call is one
+                # Olano conversation, and no caller can land in another's.
+                return await office.ask(message, thread_id=self._call_id)
         except Exception:
             log.exception("the office did not answer")
             return "The office cannot be reached right now. Apologise and suggest calling again later."
@@ -99,7 +107,9 @@ class Receptionist(Agent):
     @function_tool
     async def end_call(self, ctx: RunContext) -> None:
         """Say goodbye and hang up. Use it when the caller has nothing else to ask."""
-        await ctx.session.say("Thank you for calling. Goodbye.", allow_interruptions=False)
+        await ctx.session.generate_reply(
+            instructions='Say exactly: "Thank you for calling. Goodbye."', tool_choice="none"
+        )
         ctx.session.shutdown()
 
 
@@ -115,12 +125,24 @@ async def answer_call(ctx: agents.JobContext) -> None:
         number = caller.attributes.get("sip.phoneNumber", "")
 
     session = AgentSession(
-        stt=openai.STT(model="gpt-4o-mini-transcribe"),
-        llm=openai.LLM(model="gpt-6-luna"),
-        tts=openai.TTS(model="gpt-4o-mini-tts", voice="marin"),
-        # The default of 0.5 s cuts callers off when they pause inside a question.
-        turn_handling={"endpointing": {"min_delay": 1.0}},
+        # One model hears the caller and speaks, so there is no separate speech to
+        # text or text to speech. Transcription of the caller is off: it is billed on top.
+        llm=openai.realtime.RealtimeModel(
+            model="gpt-realtime-2.1-mini",
+            voice="marin",
+            input_audio_transcription=None,
+            # The caller is done after one second of silence. Shorter cuts people off when
+            # they pause inside a question; the default (semantic) can wait much longer.
+            turn_detection=ServerVad(type="server_vad", silence_duration_ms=1000),
+            # "minimal" answered no faster and sometimes misheard a ticket number.
+            reasoning=RealtimeReasoning(effort="low"),
+        ),
     )
+
+    async def log_usage() -> None:
+        log.info("usage of call %s: %s", ctx.job.id, session.usage)
+
+    ctx.add_shutdown_callback(log_usage)
     await session.start(
         agent=Receptionist(ctx.job.id, number),
         room=ctx.room,
