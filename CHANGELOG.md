@@ -9,6 +9,9 @@ would like credit.
 
 ### Added
 
+- `mcp/chrome-devtools`: an agent debugs a slow, broken web page with the
+  Chrome DevTools MCP server (1.17.0), fixes the code and measures it again.
+  Run on Olano `main` at `18e50c9`.
 - `mcp/context7`: a developer agent reads a library's current documentation
   with the hosted Context7 MCP server before writing code, compared with the
   same model without it. Run on Olano `main` at `18e50c9`.
