@@ -8,7 +8,7 @@
 
 **Copy an agent someone has already run, with the exact steps and the output to expect.**
 
-[![15 examples](https://img.shields.io/badge/examples-15-2b6cb0?labelColor=161614)](#all-examples)
+[![16 examples](https://img.shields.io/badge/examples-16-2b6cb0?labelColor=161614)](#all-examples)
 [![License MIT](https://img.shields.io/badge/license-MIT-2b6cb0?labelColor=161614)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/olano-ai/examples?style=flat&color=2b6cb0&labelColor=161614)](https://github.com/olano-ai/examples/stargazers)
 [![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Folano-ai%2Folano%2Fstats%2Fexamples%2Fbadges%2Fclones.json&color=2b6cb0&labelColor=161614)](#clones)
@@ -65,6 +65,7 @@ These images come from the example runs. The businesses in them are made up.
 | Example | Kind | What it shows | By |
 |---|---|---|---|
 | [demos/phone-receptionist](demos/phone-receptionist) | Demo | A phone receptionist built with LiveKit Agents forwards callers' questions to an Olano agent, which answers from the shop's files as a read-only outside caller; callbacks are written down | Olano team |
+| [demos/x402-paid-data](demos/x402-paid-data) | Demo | An agent buys a $0.02 tide report over x402 with test money, after you approve the page, price and seller on a card, with spending limits in code | Olano team |
 | [integrations/claude-seo](integrations/claude-seo) | Integration | An agent audits a website with the community `claude-seo` skills, explains the top fixes in plain words and books itself a weekly re-check | Olano team |
 | [integrations/diagram-design](integrations/diagram-design) | Integration | An agent draws a diagram with the community `diagram-design` skill and sends it as an image | Olano team |
 | [integrations/hyperframes](integrations/hyperframes) | Integration | An agent turns a short brief into a rendered MP4 with HeyGen's open-source HyperFrames skills and CLI | Olano team |

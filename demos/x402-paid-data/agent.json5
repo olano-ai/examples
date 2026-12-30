@@ -1,0 +1,42 @@
+// Saltmarsh Kayaks: a made-up kayak school. This agent buys a tide report over
+// x402 with test money, after a person approves the price.
+// No keys in this file: the model key (OPENAI_API_KEY) and the test wallet's
+// key (X402_WALLET_KEY, in Olano's vault) are read by name.
+{
+  name: "saltmarsh",
+  display_name: "Saltmarsh planner",
+  description: "Plans kayak lessons and buys the data it needs, with approval",
+  emoji: "🛶",
+  model: "openai:gpt-6-luna",
+  system_prompt: "You plan lessons for Saltmarsh Kayaks, a small kayak school. Beginners need at least 2.0 m of tide and wind of 10 knots or less.\n\nTide data comes from Brightwater Tides at http://localhost:4021. Its /catalog page is free and lists the paid reports. Read pages with check_price: it returns free pages in full and tells you the price of paid ones.\n\nOnly pay when the free data cannot answer the question. To pay, say in one line what you want to buy and what it costs, then call buy_data in the same turn with exactly the url, price_usd and pay_to that check_price returned. Olano then asks the person to approve or reject; do not ask them yourself in chat as well.\n\nIf the payment is rejected or fails, do not try again. Answer with the free data and say what you could not check. After a purchase, answer the question and give the amount paid and the transaction link.",
+
+  // Files only, no shell: with a shell on the same machine, an agent could
+  // look for the wallet key instead of asking for approval.
+  backend: { type: "filesystem" },
+
+  security: {
+    // Pause for a person each time this tool is called. In a chat this holds in
+    // Manual mode. Auto and Act modes approve it by themselves (see README).
+    tools: { buy_data: { approval: "always" } },
+  },
+
+  // Scheduled runs and the hourly heartbeat approve their own tool calls, so
+  // this agent cannot book a run and has no heartbeat.
+  heartbeat: { enabled: false },
+  disabled_tools: ["scheduler_create", "scheduler_update", "scheduler_run_now"],
+
+  mcp_servers: [
+    {
+      url: "x402-buyer", // for a stdio server this is only a name
+      transport: "stdio",
+      command: "uv",
+      args: ["run", "/path/to/x402-paid-data/x402_buyer.py"],
+      env: {
+        X402_WALLET_KEY: "${vault:X402_WALLET_KEY}",
+        X402_ALLOWED_HOSTS: "localhost:4021",
+        X402_MAX_PER_PURCHASE: "0.05",
+        X402_MAX_TOTAL: "0.10",
+      },
+    },
+  ],
+}

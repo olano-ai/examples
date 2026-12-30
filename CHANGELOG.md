@@ -9,6 +9,10 @@ would like credit.
 
 ### Added
 
+- `demos/x402-paid-data`: an agent buys a tide report for $0.02 of test money
+  over x402 (Python package 2.32.0), after a person approves the price and the
+  seller's address, with spending limits enforced in code. Run on Olano `main`
+  at `18e50c9` (version 1.2.2), with a purchase settled on Base Sepolia.
 - `mcp/chrome-devtools`: an agent debugs a slow, broken web page with the
   Chrome DevTools MCP server (1.17.0), fixes the code and measures it again.
   Run on Olano `main` at `18e50c9`.
