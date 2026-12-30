@@ -9,6 +9,10 @@ would like credit.
 
 ### Added
 
+- `demos/x402-paid-data`: an agent buys a tide report for $0.02 of test money
+  over x402 (Python package 2.32.0), after a person approves the price and the
+  seller's address, with spending limits enforced in code. Run on Olano `main`
+  at `18e50c9` (version 1.2.2), on a local copy of Base Sepolia.
 - `integrations/last30days`: an agent researches what was said in the last 30
   days with the community `last30days` Agent Skill, with two sample runs and a
   weekly schedule. Run on Olano `main` after 1.1.1.
