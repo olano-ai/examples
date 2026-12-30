@@ -9,6 +9,9 @@ would like credit.
 
 ### Added
 
+- `mcp/chrome-devtools`: an agent debugs a slow, broken web page with the
+  Chrome DevTools MCP server (1.17.0), fixes the code and measures it again.
+  Run on Olano `main` at `18e50c9`.
 - `integrations/last30days`: an agent researches what was said in the last 30
   days with the community `last30days` Agent Skill, with two sample runs and a
   weekly schedule. Run on Olano `main` after 1.1.1.
