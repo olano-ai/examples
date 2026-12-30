@@ -1,0 +1,7 @@
+{
+  "dispatch_rule": {
+    "name": "Harbour Lane Cycles front desk",
+    "rule": { "dispatchRuleIndividual": { "roomPrefix": "call-" } },
+    "roomConfig": { "agents": [{ "agentName": "harbour-receptionist" }] }
+  }
+}
